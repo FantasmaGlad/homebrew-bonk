@@ -1,7 +1,7 @@
 class BonkCli < Formula
   desc "Bonk without a window: bootable media writer, command line only"
   homepage "https://bonk-os.app"
-  version "0.1.6"
+  version "0.1.7"
   license "MIT"
 
   conflicts_with "bonk", because: "both install the bonk command"
@@ -9,23 +9,23 @@ class BonkCli < Formula
   on_macos do
     depends_on macos: :monterey
     on_arm do
-      url "https://github.com/FantasmaGlad/Bonk/releases/download/v0.1.6/bonk-cli-0.1.6-macos-aarch64.tar.gz"
-      sha256 "d299ca50d2414db07715052c23f25d64d147cf6a6e91261e714bb75ca3181305"
+      url "https://packages.bonk-os.app/dl/homebrew/v0.1.7/bonk-cli-0.1.7-macos-aarch64.tar.gz"
+      sha256 "7e1b4c966930310fcb4ea1c3597a36bef857210c86a7dec831beac1c859df7f5"
     end
     on_intel do
-      url "https://github.com/FantasmaGlad/Bonk/releases/download/v0.1.6/bonk-cli-0.1.6-macos-x86_64.tar.gz"
-      sha256 "6e1beeb1daa403c53b2255b485d5a0fa641e8b15070a211a260ee50eb817d0d7"
+      url "https://packages.bonk-os.app/dl/homebrew/v0.1.7/bonk-cli-0.1.7-macos-x86_64.tar.gz"
+      sha256 "6211566a0c1c474d5ef5bd1faf8f77ea4444611dec357e33f15aa107c11afef4"
     end
   end
 
   on_linux do
     on_arm do
-      url "https://github.com/FantasmaGlad/Bonk/releases/download/v0.1.6/bonk-cli-0.1.6-linux-aarch64.tar.gz"
-      sha256 "3487b22b375c322ef5396fd9f80ad4a7f65451d64a97dc1beee0ee9334a793c3"
+      url "https://packages.bonk-os.app/dl/homebrew/v0.1.7/bonk-cli-0.1.7-linux-aarch64.tar.gz"
+      sha256 "62e50f77876aa6358891ef276baa364317a627f42119ff6ecf11bad5964e32d4"
     end
     on_intel do
-      url "https://github.com/FantasmaGlad/Bonk/releases/download/v0.1.6/bonk-cli-0.1.6-linux-x86_64.tar.gz"
-      sha256 "1a33a6ea4de48a79c6e707a1b1266b8ceead7550760a083de13a55e2a0342b27"
+      url "https://packages.bonk-os.app/dl/homebrew/v0.1.7/bonk-cli-0.1.7-linux-x86_64.tar.gz"
+      sha256 "c7859772d7ac864dc786baff9e5534ab8e9b57f773f709f2d31d25f2ee14fdfd"
     end
   end
 
