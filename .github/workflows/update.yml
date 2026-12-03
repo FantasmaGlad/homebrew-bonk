@@ -1,4 +1,4 @@
-name: mise-a-jour
+name: update
 
 on:
   schedule:
@@ -9,7 +9,7 @@ permissions:
   contents: read
 
 concurrency:
-  group: mise-a-jour
+  group: update
   cancel-in-progress: false
 
 defaults:
@@ -17,18 +17,18 @@ defaults:
     shell: bash
 
 jobs:
-  formule:
+  formula:
     runs-on: ubuntu-24.04
     timeout-minutes: 5
     outputs:
-      change: ${{ steps.reprendre.outputs.change }}
-      version: ${{ steps.reprendre.outputs.version }}
+      change: ${{ steps.fetch.outputs.change }}
+      version: ${{ steps.fetch.outputs.version }}
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
           persist-credentials: false
-      - name: Reprendre la formule
-        id: reprendre
+      - name: Fetch the formulas
+        id: fetch
         env:
           GH_TOKEN: ${{ github.token }}
         run: |
@@ -38,37 +38,37 @@ jobs:
           if [ -n "$(git status --porcelain)" ]; then echo "change=true" >> "$GITHUB_OUTPUT"; fi
       - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
         with:
-          name: formules
+          name: formulas
           path: Formula/
           retention-days: 1
 
-  essai:
-    needs: formule
-    if: needs.formule.outputs.change == 'true' || github.event_name == 'workflow_dispatch'
+  test:
+    needs: formula
+    if: needs.formula.outputs.change == 'true' || github.event_name == 'workflow_dispatch'
     runs-on: macos-latest
     timeout-minutes: 15
     steps:
       - uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 # v8.0.2
         with:
-          name: formules
-          path: formules
+          name: formulas
+          path: formulas
       # Homebrew only installs a formula from a tap: a local tap gets the ones about to be published.
-      - name: Installer les deux formules
+      - name: Install both formulas
         run: |
-          brew tap-new --no-git essai/bonk
-          cp formules/*.rb "$(brew --repository essai/bonk)/Formula/"
-          brew install essai/bonk/bonk
+          brew tap-new --no-git test/bonk
+          cp formulas/*.rb "$(brew --repository test/bonk)/Formula/"
+          brew install test/bonk/bonk
           bonk --version
           brew uninstall bonk
-          brew install essai/bonk/bonk-cli
+          brew install test/bonk/bonk-cli
           bonk --version
           brew uninstall bonk-cli
-          brew install essai/bonk/bonk
+          brew install test/bonk/bonk
           bonk --version
 
   publication:
-    needs: [formule, essai]
-    if: needs.formule.outputs.change == 'true'
+    needs: [formula, test]
+    if: needs.formula.outputs.change == 'true'
     runs-on: ubuntu-24.04
     timeout-minutes: 5
     permissions:
@@ -80,21 +80,21 @@ jobs:
           persist-credentials: false
       - uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 # v8.0.2
         with:
-          name: formules
+          name: formulas
           path: Formula
       # The token is given to the push alone, never written into the clone.
-      - name: Publier
+      - name: Publish
         env:
-          VERSION: ${{ needs.formule.outputs.version }}
+          VERSION: ${{ needs.formula.outputs.version }}
           GH_TOKEN: ${{ github.token }}
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
           git add Formula
-          git commit -m "feat(formule): passer en $VERSION"
+          git commit -m "feat(formula): update to $VERSION"
           git push "https://x-access-token:${GH_TOKEN}@github.com/${GITHUB_REPOSITORY}" HEAD:main
       # A push made with the workflow token starts no workflow: the copy to GitLab is asked for here.
-      - name: Copier vers GitLab
+      - name: Copy to GitLab
         env:
           GH_TOKEN: ${{ github.token }}
         run: gh workflow run mirror.yml --repo "$GITHUB_REPOSITORY" --ref main
