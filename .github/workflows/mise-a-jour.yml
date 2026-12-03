@@ -97,4 +97,4 @@ jobs:
       - name: Copier vers GitLab
         env:
           GH_TOKEN: ${{ github.token }}
-        run: gh workflow run miroir.yml --repo "$GITHUB_REPOSITORY" --ref main
+        run: gh workflow run mirror.yml --repo "$GITHUB_REPOSITORY" --ref main
