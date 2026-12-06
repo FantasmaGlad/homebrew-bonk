@@ -2,6 +2,9 @@ name: Formula problem
 description: brew cannot install, update or run a Bonk formula.
 labels: [bug]
 body:
+  - type: markdown
+    attributes:
+      value: This page is public. Remove passwords, proxy logins and tokens before posting.
   - type: dropdown
     id: formula
     attributes:
