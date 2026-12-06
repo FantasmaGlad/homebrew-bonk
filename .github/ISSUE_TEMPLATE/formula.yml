@@ -1,0 +1,28 @@
+name: Formula problem
+description: brew cannot install, update or run a Bonk formula.
+labels: [bug]
+body:
+  - type: dropdown
+    id: formula
+    attributes:
+      label: Formula
+      options:
+        - bonk
+        - bonk-cli
+    validations:
+      required: true
+  - type: textarea
+    id: config
+    attributes:
+      label: brew config
+      description: Output of `brew config`.
+      render: text
+    validations:
+      required: true
+  - type: textarea
+    id: output
+    attributes:
+      label: Command and output
+      render: text
+    validations:
+      required: true
