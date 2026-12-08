@@ -1,7 +1,7 @@
 class BonkCli < Formula
   desc "Bonk without a window: bootable media writer, command line only"
   homepage "https://bonk-os.app"
-  version "0.1.12"
+  version "0.1.13"
   license "MIT"
 
   conflicts_with "bonk", because: "both install the bonk command"
@@ -9,23 +9,23 @@ class BonkCli < Formula
   on_macos do
     depends_on macos: :monterey
     on_arm do
-      url "https://packages.bonk-os.app/dl/homebrew/v0.1.12/bonk-cli-0.1.12-macos-aarch64.tar.gz"
-      sha256 "af41bf924d747bc757e92fb089b71e164a1da84443c56d930936c7e0d26fb649"
+      url "https://packages.bonk-os.app/dl/homebrew/v0.1.13/bonk-cli-0.1.13-macos-aarch64.tar.gz"
+      sha256 "4654eb37b4451262084bba77c2e518b18e7c1948e91ed39961628ad455133823"
     end
     on_intel do
-      url "https://packages.bonk-os.app/dl/homebrew/v0.1.12/bonk-cli-0.1.12-macos-x86_64.tar.gz"
-      sha256 "0a5729f9d371908bc83d98d9e39b8cb3eb46aff9838b7bcfb8f5f52ce94f8f71"
+      url "https://packages.bonk-os.app/dl/homebrew/v0.1.13/bonk-cli-0.1.13-macos-x86_64.tar.gz"
+      sha256 "a69404ff4976ee2e9deb83efea4cf602687e01ec0c305e230a29d0d6381d0bdd"
     end
   end
 
   on_linux do
     on_arm do
-      url "https://packages.bonk-os.app/dl/homebrew/v0.1.12/bonk-cli-0.1.12-linux-aarch64.tar.gz"
-      sha256 "71074d93f9864ee64cdb5eda12a99ffc5b08efcf67c35957e54d69511316fd0f"
+      url "https://packages.bonk-os.app/dl/homebrew/v0.1.13/bonk-cli-0.1.13-linux-aarch64.tar.gz"
+      sha256 "153fce03e503f93eb81621de2bb22a45611f747185ea3c9006ad4246ff2fa18d"
     end
     on_intel do
-      url "https://packages.bonk-os.app/dl/homebrew/v0.1.12/bonk-cli-0.1.12-linux-x86_64.tar.gz"
-      sha256 "c13622bedec9e22df505f7bf4eb37163ceae0475aa2e0d9be05352f74be46043"
+      url "https://packages.bonk-os.app/dl/homebrew/v0.1.13/bonk-cli-0.1.13-linux-x86_64.tar.gz"
+      sha256 "0766901407f6c43bfc9d63fdd6dd40fb97c7d71decab29b294743d93ca910abe"
     end
   end
 
