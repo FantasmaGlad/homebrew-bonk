@@ -26,10 +26,10 @@
 
 | Formula | Command | Requirements |
 | :--- | :--- | :--- |
-| <img src="docs/icons/bonk.png" width="20" height="20" valign="middle" alt="Bonk">&nbsp;**bonk** | `brew install fantasmaglad/bonk/bonk` | macOS&nbsp;12+, Linux |
-| <img src="docs/icons/bonk.png" width="20" height="20" valign="middle" alt="Bonk">&nbsp;**bonk-cli** | `brew install fantasmaglad/bonk/bonk-cli` | macOS&nbsp;12+, Linux |
+| <img src="docs/icons/bonk.png" width="20" height="20" valign="middle" alt="Bonk">&nbsp;**bonk** | `brew install fantasmaglad/bonk/bonk` | macOS&nbsp;12+ (Intel&nbsp;12 to 26), Linux |
+| <img src="docs/icons/bonk.png" width="20" height="20" valign="middle" alt="Bonk">&nbsp;**bonk-cli** | `brew install fantasmaglad/bonk/bonk-cli` | macOS&nbsp;12+ (Intel&nbsp;12 to 26), Linux |
 
-`bonk-cli` is Bonk without its window. Both formulas follow the latest release, on x86_64 and ARM64.
+`bonk-cli` is the command line only build. Both formulas follow the latest release, on x86_64 and ARM64.
 
 ## Switching formulas
 
