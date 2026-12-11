@@ -1,7 +1,7 @@
 class Bonk < Formula
   desc "Bootable media writer for USB drives and external disks"
   homepage "https://bonk-os.app"
-  version "0.1.13"
+  version "0.1.14"
   license "MIT"
 
   conflicts_with "bonk-cli", because: "both install the bonk command"
@@ -9,23 +9,23 @@ class Bonk < Formula
   on_macos do
     depends_on macos: :monterey
     on_arm do
-      url "https://packages.bonk-os.app/dl/homebrew/v0.1.13/bonk-0.1.13-macos-aarch64.tar.gz"
-      sha256 "9e2b08da5fa8f6443d19d7af4b1005ac24561d1191f53a1082ee9384e8746838"
+      url "https://packages.bonk-os.app/dl/homebrew/v0.1.14/bonk-0.1.14-macos-aarch64.tar.gz"
+      sha256 "152254daaa4938c3807fd3c7efc8e4a018ed5f18fa590d0983479a7b0e806201"
     end
     on_intel do
-      url "https://packages.bonk-os.app/dl/homebrew/v0.1.13/bonk-0.1.13-macos-x86_64.tar.gz"
-      sha256 "266a903de3f222c9b527fdff65d07b5e4dfd6d4888e068e3917fdfc0eee008f7"
+      url "https://packages.bonk-os.app/dl/homebrew/v0.1.14/bonk-0.1.14-macos-x86_64.tar.gz"
+      sha256 "e3fc01d0566b7af22314294e63efedbabba3e3f6faf25574c5410af231610bb8"
     end
   end
 
   on_linux do
     on_arm do
-      url "https://packages.bonk-os.app/dl/homebrew/v0.1.13/bonk-0.1.13-linux-aarch64.tar.gz"
-      sha256 "ea4d38f1ab2047e28b60538ef63fd48b2b88d37901fa89a66c61b234e077dc76"
+      url "https://packages.bonk-os.app/dl/homebrew/v0.1.14/bonk-0.1.14-linux-aarch64.tar.gz"
+      sha256 "502ea54097f095e0287b0023029f57d78cf2b4cee7593e98871a8b63c82defdb"
     end
     on_intel do
-      url "https://packages.bonk-os.app/dl/homebrew/v0.1.13/bonk-0.1.13-linux-x86_64.tar.gz"
-      sha256 "3b34190b01f7e827322a1a4f7a173a458b198854552ef25576d1faebed61c845"
+      url "https://packages.bonk-os.app/dl/homebrew/v0.1.14/bonk-0.1.14-linux-x86_64.tar.gz"
+      sha256 "3e700090953bf7fd089d969e3170945e6d5cfb3a468f35f4fad97e46c09b72a0"
     end
   end
 
