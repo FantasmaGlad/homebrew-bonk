@@ -52,7 +52,6 @@ jobs:
         with:
           name: formulas
           path: formulas
-      # Homebrew only installs a formula from a tap: a local tap gets the ones about to be published.
       - name: Install both formulas
         run: |
           brew tap-new --no-git test/bonk
@@ -82,7 +81,6 @@ jobs:
         with:
           name: formulas
           path: Formula
-      # The token is given to the push alone, never written into the clone.
       - name: Publish
         env:
           VERSION: ${{ needs.formula.outputs.version }}
@@ -93,7 +91,6 @@ jobs:
           git add Formula
           git commit -m "feat(formula): update to $VERSION"
           git push "https://x-access-token:${GH_TOKEN}@github.com/${GITHUB_REPOSITORY}" HEAD:main
-      # A push made with the workflow token starts no workflow: the copy to GitLab is asked for here.
       - name: Copy to GitLab
         env:
           GH_TOKEN: ${{ github.token }}
