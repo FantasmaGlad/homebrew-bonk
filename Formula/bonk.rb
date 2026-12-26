@@ -1,7 +1,7 @@
 class Bonk < Formula
   desc "Writes bootable images to USB drives and burns them to CD, DVD and BD on Linux"
   homepage "https://bonk-os.app"
-  version "0.1.16"
+  version "0.1.17"
   license "MIT"
 
   conflicts_with "bonk-cli", because: "both install the bonk command"
@@ -9,23 +9,23 @@ class Bonk < Formula
   on_macos do
     depends_on macos: :monterey
     on_arm do
-      url "https://packages.bonk-os.app/dl/homebrew/v0.1.16/bonk-0.1.16-macos-aarch64.tar.gz"
-      sha256 "1728494debdb4736a046b756010ecf99740ca149906ecb06b61ddc343d964eab"
+      url "https://packages.bonk-os.app/dl/homebrew/v0.1.17/bonk-0.1.17-macos-aarch64.tar.gz"
+      sha256 "7ad1c9d5f1312dcff05b548826b033b1bf76cb6b4f3f780f535e0237ecac9f9f"
     end
     on_intel do
-      url "https://packages.bonk-os.app/dl/homebrew/v0.1.16/bonk-0.1.16-macos-x86_64.tar.gz"
-      sha256 "41e7846a0da42c996f68157336e3fdc0db205b878322663f63f487854ee56583"
+      url "https://packages.bonk-os.app/dl/homebrew/v0.1.17/bonk-0.1.17-macos-x86_64.tar.gz"
+      sha256 "371285a09d4e0b2b6c1231f5b3c31b339e3fc4d10884602ccef19671275361b3"
     end
   end
 
   on_linux do
     on_arm do
-      url "https://packages.bonk-os.app/dl/homebrew/v0.1.16/bonk-0.1.16-linux-aarch64.tar.gz"
-      sha256 "b0328d829b85fbd48020e51443e575e49b2ad4a2bb1866f7a44da1b2ec20bc8f"
+      url "https://packages.bonk-os.app/dl/homebrew/v0.1.17/bonk-0.1.17-linux-aarch64.tar.gz"
+      sha256 "5b8cef6ec72ddd402dea51dfa90863ce6baa7694735705de93a16690ac162f9f"
     end
     on_intel do
-      url "https://packages.bonk-os.app/dl/homebrew/v0.1.16/bonk-0.1.16-linux-x86_64.tar.gz"
-      sha256 "79a5755f8d9d8e80ff82771143f77f477485c07abf18d7c73b2e5b1db63a9c18"
+      url "https://packages.bonk-os.app/dl/homebrew/v0.1.17/bonk-0.1.17-linux-x86_64.tar.gz"
+      sha256 "c80c9038f90a9fc7e57ce60588af20f3069be65568889e9e8123f479d97c4759"
     end
   end
 
